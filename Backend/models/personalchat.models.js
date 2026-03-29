@@ -3,34 +3,40 @@ const mongoose = require('mongoose');
 const personalChatSchema = new mongoose.Schema({
   user_type: {
     type: String,
-    enum: ['Admin' , 'Student' , 'Teacher']
+    enum: ['admin', 'student', 'teacher']
   },
-  user_id : {
+  user_id: {
     type: mongoose.Schema.Types.ObjectId,
     refPath: 'user_type'
   },
-  chat_history: [{
-    my_chat: {
-      date: Date,
-      text: String,
-      uploads: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Upload'
-      },
+  chat_history_me: [{
+    date: Date,
+    text: String,
+    upload: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'upload'
     },
-    other_chat: {
-      date: Date,
-      text: String,
-      uploads: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Upload'
-      },
+  }],
+  chat_history_others: [{
+    user_type: {
+      type: String,
+      enum: ['admin', 'student', 'teacher']
+    },
+    user_id: {
+      type: mongoose.Schema.Types.ObjectId,
+      refPath: 'user_type'
+    },
+    date: Date,
+    text: String,
+    upload: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'upload'
     },
   }],
   college: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'College'
-    },
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'college'
+  },
 });
 
-module.exports = mongoose.model('personalchat' , personalChatSchema);
+module.exports = mongoose.model('personalchat', personalChatSchema);

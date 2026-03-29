@@ -3,53 +3,46 @@ const mongoose = require('mongoose');
 const ResultSchema = new mongoose.Schema({
     student_id: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Result'
+        ref: 'student'
     },
-    subject_id: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Subject'
-    },
-
     years: [{
-        from: String,
-        to: String,
-        semesters: {
-            exam_number: Number,
+        from: Date,
+        to: Date,
+        semesters: [{
             exam_type: {
                 type: String,
                 enum: ['internal', 'external', 'lab internal', 'lab external' , 'others'],
             },
             exam_method: {
                 type: String,
-                enum: ['regualr' , 'supplymentary'],
+                enum: ['regular' , 'supplymentary'],
             },
             sem_number: Number,
-            exam_month: String,
-            exam_year: String,
+            date: Date,
             status_view: {
                 type: String,
                 enum: ['active' , 'not active']
             },
-            registerd_subjects: [
-                {
-                    subject_id: {
-                        type: mongoose.Schema.Types.ObjectId,
-                        ref: 'Subject'
-                    },
-                    grade: Number,
-                    marks: Number,
-                    status: {
-                        type: String,
-                        enum: ['present' , 'absent']
-                    }
+            registerd_subjects: [{
+                subject_id: {
+                    type: mongoose.Schema.Types.ObjectId,
+                    ref: 'subject'
+                },
+                grade: Number,
+                marks: Number,
+                status: {
+                    type: String,
+                    enum: ['present' , 'absent']
                 }
-            ],
-        }
+            }],
+            cgpa: Number,
+            sgpa: Number
+        }]
     }],
     college: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'College'
-      },
+        ref: 'college'
+    },
     
 },{timestamps: true});
 

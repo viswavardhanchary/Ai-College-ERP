@@ -1,5 +1,5 @@
 const express = require('express');
-const router = express.Router();
+const router = express.Router({mergeParams: true});
 const resultsControllers = require('../controllers/result.controllers');
 
 router.post('/', resultsControllers.createResult);

@@ -2,31 +2,45 @@ const College = require('../models/college.models');
 
 exports.createCollege = async (req, res) => {
     try {
-        const college = await College.create(req.body);
+        const college = (await College.create(req.body));
         res.status(201).json(college);
     } catch (error) {
+        console.log(error);
         res.status(400).json({ error: error.message });
     }
 };
 
 exports.getAllColleges = async (req, res) => {
     try {
-        const colleges = await College.find().populate('contact_persons.image college');
+        const colleges = await College.find().populate('contact_persons logo background_image');
         res.status(200).json(colleges);
+        
     } catch (error) {
+        console.log(error);
         res.status(500).json({ error: error.message });
     }
 };
 
 exports.getCollegeById = async (req, res) => {
     try {
-        const college = await College.findById(req.params.id).populate('contact_persons.image college');
+        const college = await College.findById(req.params.id).populate('logo background_image');
         if (!college) return res.status(404).json({ message: "College not found" });
         res.status(200).json(college);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 };
+
+exports.getCollegeByName = async (req,res) => {
+    try {
+        const college = await College.findOne({uniqueName: req.params.name}).populate('logo background_image');
+        if (!college) return res.status(404).json({ message: "College not found" });
+        res.status(200).json(college);
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ error: error.message });
+    }
+}
 
 exports.updateCollege = async (req, res) => {
     try {

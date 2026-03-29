@@ -8,17 +8,17 @@ const studentSchema = new mongoose.Schema({
   phone_number: String,
   date_of_birth: Date,
   college_mail: String,
-  person_mail: String,
+  personal_mail: String,
   city: String,
-  batch: Number,
+  otps: [Number],
   profile: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Upload'
+    ref: 'upload'
   },
   college: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'College'
-    },
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'college'
+  },
   gender: {
     type: String,
     enum: ['male' , 'female' , 'others']
@@ -39,26 +39,6 @@ const studentSchema = new mongoose.Schema({
     type: String,
     default: 'india'
   },
-  academic: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Academic'
-  },
-  results: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Result'
-  },
-  uploads : {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Upload',
-  },
-  events_registered: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Event'
-  }],
-  ai_chat: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Aichat'
-  }],
   address_line_1 : String,
   address_line_2 : String,
   

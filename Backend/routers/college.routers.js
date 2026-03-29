@@ -5,6 +5,7 @@ const collegeControllers = require('../controllers/college.controllers');
 router.post('/', collegeControllers.createCollege);
 router.get('/', collegeControllers.getAllColleges);
 router.get('/:id', collegeControllers.getCollegeById);
+router.get('/name/:name', collegeControllers.getCollegeByName);
 router.put('/:id', collegeControllers.updateCollege);
 router.delete('/:id', collegeControllers.deleteCollege);
 

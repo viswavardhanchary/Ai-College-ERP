@@ -7,21 +7,20 @@ const uploadSchema = new mongoose.Schema({
     original_name: String,
     format: {
         type: String,
-        enum: ['.jpg','.jpeg','.png','.gif','.webp','.xls','.xlsx','.pdf','.doc','.docx']
+        enum: ['jpg','jpeg','png','gif','webp','xls','xlsx','pdf','doc','docx']
     },
     college: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'College'
+        ref: 'college'
       },
     user_type: {
         type: String,
-        enum: ['Admin' , 'Student' , 'Teacher']
+        enum: ['admin' , 'student' , 'teacher']
     },
     user_id : {
         type: mongoose.Schema.Types.ObjectId,
         refPath: 'user_type'
     },
-    
 },{timestamps: true})
 
 module.exports = mongoose.model('upload' , uploadSchema);

@@ -3,16 +3,16 @@ const mongoose = require('mongoose');
 const attendanceSchema = new mongoose.Schema({
   subject_id : {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Subject',
+    ref: 'subject',
   },
   student_id : {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Student',
+    ref: 'student',
   },
   college: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'College'
-    },
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'college'
+  },
   day_by_day : [{
     date: Date,
     status: {

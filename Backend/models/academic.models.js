@@ -3,52 +3,41 @@ const mongoose = require('mongoose');
 const academicSchema = new mongoose.Schema({
   student_id: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Student'
+    ref: 'student'
   },
   branch: String,
+  section: String,
   aca_type: {
     type: String,
     enum: ['major', 'minor'],
   },
-  section: Number,
+  batch: {
+    from: String,
+    to: String
+  },
   years: [
     {
-      year: Number,
-      from: String,
-      to: String,
-      semesters: {
-        sem_number: Number,
-        sem_month_from: String,
-        sem_month_to: String,
-        sem_date_from: String,
-        sem_date_to: String,
-        registerd_subjects: [
-          {
-           subject_id: {
-              type: mongoose.Schema.Types.ObjectId,
-              ref: 'Subject'
-            },
-            attendance: {
-              type: mongoose.Schema.Types.ObjectId,
-              ref: 'Attendance'
-            },
-            teacher: {
-              type: mongoose.Schema.Types.ObjectId,
-              ref: 'Teacher'
-            }
-          }
-        ],
-      },
+      semesters: [{
+        number: Number,
+        date: {
+          from : Date,
+          to: Date,
+        },
+        registerd_subjects: [{
+          type: mongoose.Schema.Types.ObjectId,
+          ref: 'subject'
+        }],
+      }],
       mentor : {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Teacher'
+        ref: 'teacher'
       },
     }
   ],
 
   college: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'College'
+    ref: 'college'
   },
 
   

@@ -1,11 +1,21 @@
 const express = require('express');
-const router = express.Router();
+// const app = express();
+const router = express.Router({mergeParams: true});
 const teachersControllers = require('../controllers/teacher.controllers');
 const { protectTeacher } = require('../middlewares/teacher.auth.middlewares');
+const {protectAny} = require('../middlewares/central.auth.middlewares'); 
+const { protectAdmin } = require('../middlewares/admin.auth.middlewares');
+const createAssignmentRouter = require('./createAssignment.routers');
 
-router.post('/', teachersControllers.createTeacher);
-router.get('/', teachersControllers.getAllTeachers);
-router.get('/:id', teachersControllers.getTeacherById);
+router.use('/assignment' , createAssignmentRouter);
+router.post('/', protectAdmin, teachersControllers.createTeacher);
+router.get('/', protectAny, teachersControllers.getAllTeachers);
+router.get('/:id', protectAny, teachersControllers.getTeacherById);
+
+router.post("/login" , teachersControllers.login);
+router.post('/loginOtp' , teachersControllers.loginotp);
+router.post('/resendOtp' , teachersControllers.resendOpt);
+router.post('/removeOtp' , teachersControllers.removeOpt);
 
 router.put('/:id', protectTeacher, teachersControllers.updateTeacherProfile);
 router.delete('/:id', protectTeacher, teachersControllers.deleteTeacher);

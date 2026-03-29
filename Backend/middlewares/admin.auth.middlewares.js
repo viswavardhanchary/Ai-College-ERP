@@ -11,12 +11,12 @@ const protectAdmin = async (req, res, next) => {
 
             const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your_fallback_secret');
 
-            req.admin = await Admin.findById(decoded.id).select('-password');
+            req.foundData = await Admin.findById(decoded.id).select('-password');
             
-            if (!req.admin) {
+            if (!req.foundData) {
                 return res.status(401).json({ message: 'Not authorized, admin not found' });
             }
-
+        
             next();
         } catch (error) {
             console.error(error);

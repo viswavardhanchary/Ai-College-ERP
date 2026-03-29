@@ -1,11 +1,19 @@
 const express = require('express');
-const router = express.Router();
+const router = express.Router({mergeParams: true});
 const studentsControllers = require('../controllers/student.controllers');
 const { protectStudent } = require('../middlewares/student.auth.middlewares');
+const { protectAny } = require('../middlewares/central.auth.middlewares');
+const { protectAdmin } = require('../middlewares/admin.auth.middlewares');
 
-router.post('/', studentsControllers.createStudent);
-router.get('/', studentsControllers.getAllStudents);
-router.get('/:id', studentsControllers.getStudentById);
+router.post('/' , studentsControllers.createStudent);
+router.post('/:type/get/filters' , protectAny, studentsControllers.getAssignStudentsWithFilters);
+router.get('/', protectAny, studentsControllers.getAllStudents);
+router.get('/:id', protectAny , studentsControllers.getStudentById);
+
+router.post("/login" , studentsControllers.login);
+router.post('/loginOtp' , studentsControllers.loginotp);
+router.post('/resendOtp' , studentsControllers.resendOpt);
+router.post('/removeOtp' , studentsControllers.removeOpt);
 
 router.put('/:id', protectStudent, studentsControllers.updateStudentProfile);
 router.delete('/:id', protectStudent, studentsControllers.deleteStudent);

@@ -1,20 +1,19 @@
 const mongoose = require('mongoose');
 
 const timetableSchema =new mongoose.Schema({
-    from: String,
-    to: String,
+    from: Date,
+    to: Date,
     dept: String,
     section: String,
-    batch: Number,
-    sem_number: Number,
-    start_from: {
-        date: Date,
-        month: String,
+    batch: {
+        from: Number,
+        to: Number
     },
+    sem_number: Number,
     college: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'College'
-      },
+        ref: 'college'
+    },
     day_by_day: [{
         instructions: String, 
         day: {

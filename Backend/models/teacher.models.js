@@ -14,38 +14,21 @@ const teacherSchema = new mongoose.Schema({
   college_email: String,
   personal_email: String,
   phone_number: String,
+  otps: [String],
   position: {
     type: String,
     enum: ['professor' , 'associate professor' , 'assitant professor' , 'principle' , 'vice principle' , 'lab incharge'],
   },
   profile: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Upload'
+    ref: 'upload'
   },
   college: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'College'
-    },
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'college'
+  },
   room_no: String,
   block: String,
-  subjects_handle: [
-    {
-      branch: String,
-      section: String,
-      year: Number,
-      subject: {
-        subject_id : {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: 'Subject',
-        },
-        dates: [Date],
-      },
-    },
-  ],
-  uploads : {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Upload',
-  },
   attendance: [
     {
       date: Date,
@@ -53,23 +36,6 @@ const teacherSchema = new mongoose.Schema({
         type: String,
         enum: ['present' , 'absent']
       },
-    },
-  ],
-  ai_chat: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Aichat'
-  }],
-  mentor_to : [
-    {
-      branch: String,
-      section: String,
-      year: Number,
-      students: [
-        {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: 'Student'
-        },
-      ],
     },
   ],
   joining: Date,

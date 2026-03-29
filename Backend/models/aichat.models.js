@@ -4,16 +4,16 @@ const aiChatSchema = new mongoose.Schema({
   name: String,
   user_type: {
     type: String,
-    enum: ['Admin' , 'Student' , 'Teacher']
+    enum: ['admin' , 'student' , 'teacher']
   },
   user_id : {
     type: mongoose.Schema.Types.ObjectId,
     refPath: 'user_type'
   },
   college: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'College'
-    },
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'college'
+  },
   chat: [{
     user_question: String,
     ai_response: String,

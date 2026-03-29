@@ -56,6 +56,31 @@ exports.updateSubject = async (req, res) => {
     }
 };
 
+exports.getSubjectByTeacher = async (req,res) => {
+    const {college, id} = req.params;
+    try {
+        const subjects = await Subject.find({
+            college: college,
+            assigned_teachers: { $in: [id] }
+        }).populate('college assigned_teachers');
+
+        if (!subjects || subjects.length === 0) {
+            return res.status(404).json({ 
+                message: "No subjects found for this teacher in the given college",
+                status: false
+            });
+        }
+
+        res.status(200).json({
+            status: true,
+            data: subjects,
+            count: subjects.length
+        });
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+}
+
 exports.deleteSubject = async (req, res) => {
     try {
         const subject = await Subject.findByIdAndDelete(req.params.id);

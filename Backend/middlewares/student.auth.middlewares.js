@@ -8,9 +8,9 @@ const protectStudent = async (req, res, next) => {
         try {
             token = req.headers.authorization.split(' ')[1];
             const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
-            req.student = await Student.findById(decoded.id).select('-password');
+            req.foundData = await Student.findById(decoded.id).select('-password');
             
-            if (!req.student) {
+            if (!req.foundData) {
                 return res.status(401).json({ message: 'Not authorized' });
             }
 

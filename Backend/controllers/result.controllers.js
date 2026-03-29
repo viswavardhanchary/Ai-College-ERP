@@ -32,14 +32,56 @@ exports.getResultById = async (req, res) => {
 
 exports.getResultsByStudent = async (req, res) => {
     try {
+        const examType = req.query.exam_type;
+        const examMethod = req.query.exam_method;
+        const semester = req.query.semester ? Number(req.query.semester) : null;
+        const fromYear = req.query.from_year ? Number(req.query.from_year) : null;
+        const toYear = req.query.to_year ? Number(req.query.to_year) : null;
+
         const results = await Result.find({ student_id: req.params.studentId })
-            .populate('college');
-        res.status(200).json(results);
+            .populate('student_id years.semesters.registerd_subjects.subject_id');
+
+        if (!examType && !examMethod && !semester && !fromYear && !toYear) {
+            return res.status(200).json(results);
+        }
+
+        // console.log(results);
+        // console.log(results[0].years);
+
+
+        const filteredResults = results.map(result => {
+            const filteredYears = (result.years || []).map(yearObj => {
+                const yearFrom = yearObj.from ? new Date(yearObj.from).getFullYear() : null;
+                const yearTo = yearObj.to ? new Date(yearObj.to).getFullYear() : null;
+
+                console.log(yearFrom , yearTo);
+
+                if (fromYear && yearFrom !== fromYear) return null;
+                if (toYear && yearTo !== toYear) return null;
+                // console.log("passed Years")
+                const semesters = (yearObj.semesters || []).filter(sem => {
+                    if (examType && sem.exam_type !== examType) return false;
+                    if (examMethod && sem.exam_method !== examMethod) return false;
+                    if (semester && sem.sem_number !== semester) return false;
+                    return true;
+                });
+                // console.log(semesters);
+                if (!semesters.length) return null;
+                // console.log("seemseter password");
+                return { ...yearObj.toObject(), semesters };
+            }).filter(Boolean);
+
+            return { ...result.toObject(), years: filteredYears };
+        }).filter(result => result.years && result.years.length);
+
+        console.log(filteredResults);
+
+        res.status(200).json(filteredResults);
     } catch (error) {
+        console.log(error);
         res.status(500).json({ error: error.message });
     }
 };
-
 exports.updateResultMetadata = async (req, res) => {
     try {
         const result = await Result.findByIdAndUpdate(

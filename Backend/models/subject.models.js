@@ -11,9 +11,13 @@ const subjectSchema = new mongoose.Schema({
     default: 'theory',
   },
   college: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'College'
-    },
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'college'
+  },
+  assigned_teachers: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'teacher'
+  }],
 },{timestamps: true})
 
 module.exports = mongoose.model('subject' , subjectSchema);

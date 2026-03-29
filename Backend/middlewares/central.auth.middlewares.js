@@ -5,6 +5,7 @@ const Teacher = require('../models/teacher.models');
 
 const protectAny = async (req, res, next) => {
     let token;
+    let {college, type, id} = req.params; 
 
     if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
         try {
@@ -12,33 +13,34 @@ const protectAny = async (req, res, next) => {
             const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
 
             // Attempt to find the user in all three collections
-            const [admin, student, teacher] = await Promise.all([
-                Admin.findById(decoded.id).select('-password'),
-                Student.findById(decoded.id).select('-password'),
-                Teacher.findById(decoded.id).select('-password')
-            ]);
-
-            // Filter out null results to see how many identities match this ID
-            const matches = [];
-            if (admin) matches.push({ type: 'admin', data: admin });
-            if (student) matches.push({ type: 'student', data: student });
-            if (teacher) matches.push({ type: 'teacher', data: teacher });
-
-            // Strict check: Must match exactly one user type
-            if (matches.length === 1) {
-                const authorizedUser = matches[0];
-                req[authorizedUser.type] = authorizedUser.data;
-                req.userType = authorizedUser.type;
-                return next();
-            } 
-            
-            if (matches.length > 1) {
-                return res.status(401).json({ 
-                    message: 'Not authorized: Ambiguous identity, multiple account types matched' 
-                });
-            }
-
-            return res.status(401).json({ message: 'Not authorized: User not found' });
+           if(type === 's') {
+        const student = await Student.findById(decoded.id).select('-password');
+        if (student) {
+          req.foundData = student;
+          next();
+        }else {
+          return res.status(401).send({ message: 'Not authorized: User not found', status: false, });
+        }
+      }else if(type === 't') {
+        const teacher = await Teacher.findById(decoded.id).select('-password');
+        console.log(teacher);
+        if (teacher) {
+          req.foundData = teacher;
+          next();
+        }else {
+          return res.status(401).send({ message: 'Not authorized: User not found', status: false, });
+        }
+      }else if(type === 'a') {
+        const admin = await Admin.findById(decoded.id).select('-password');
+        if (admin) {
+          req.foundData = admin;
+          next();
+        }else {
+          return res.status(401).send({ message: 'Not authorized: User not found', status: false, });
+        }
+      }else {
+        return res.status(401).send({ message: 'Not authorized: User not found', status: false, });
+      }
 
         } catch (error) {
             return res.status(401).json({ message: 'Not authorized: Token failed' });

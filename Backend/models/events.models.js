@@ -14,7 +14,7 @@ const eventSchema = new mongoose.Schema({
   },
   created_type: {
     type: String,
-    enum: ['Admin' , 'Student' , 'Teacher']
+    enum: ['admin' , 'student' , 'teacher']
   },
   contacts: [{
     name: String,
@@ -24,12 +24,8 @@ const eventSchema = new mongoose.Schema({
   }],
   image: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Upload'
+    ref: 'upload'
   },
-  uploads: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref:'upload'
-  }],
   registered_memebers: [
     {
       student_id : {
@@ -40,9 +36,9 @@ const eventSchema = new mongoose.Schema({
     }
   ],
   college: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'College'
-    },
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'college'
+  },
 });
 
-module.exports = mongoose.model('Event' , eventSchema);
+module.exports = mongoose.model('event' , eventSchema);

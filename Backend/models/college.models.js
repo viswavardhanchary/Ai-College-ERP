@@ -6,6 +6,13 @@ const collegeSchema = new mongoose.Schema({
     required: true,
     trim: true 
   },
+
+  uniqueName: {
+    type: String,
+    unique: true
+  },
+
+  college_erp_domain_url: String,
   
   category: {
     type: String,
@@ -82,18 +89,22 @@ const collegeSchema = new mongoose.Schema({
       enum:['male' , 'female' , 'others']
     },
 
-    image: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Upload'
-    }
   }],
   status: {
     type: String,
     enum: ['pending' , 'approved' , 'not approved' , 'active']
   },
 
+  logo: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'upload'
+  },
+  background_image : {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'upload'
+  }
 }, { 
   timestamps: true 
 });
 
-module.exports = mongoose.model('College', collegeSchema);
+module.exports = mongoose.model('college', collegeSchema);

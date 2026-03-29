@@ -1,8 +1,10 @@
 const express = require('express');
-const router = express.Router();
+const router = express.Router({mergeParams: true});
 const uploadsControllers = require('../controllers/upload.controllers');
+// const uploadsFileControllers = require('../middlewares/uploads.middlewares');
+const multerUpload = require('../middlewares/uploads.middlewares');
 
-router.post('/', uploadsControllers.createUpload);
+router.post('/', multerUpload.single('file'), uploadsControllers.createUpload);
 router.get('/', uploadsControllers.getAllUploads);
 router.get('/:id', uploadsControllers.getUploadById);
 router.get('/user/:userType/:userId', uploadsControllers.getUploadsByUser);

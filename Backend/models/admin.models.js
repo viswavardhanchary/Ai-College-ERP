@@ -14,24 +14,21 @@ const adminSchema = new mongoose.Schema({
   college_email: String,
   personal_email: String,
   phone_number: String,
+  otps: [String],
   profile: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Upload'
+    ref: 'upload'
   },
   position: {
     type: String,
-    enum: ['placement' , 'office'],
+    enum: ['placement' , 'office', 'others'],
   },
   room_no: String,
   block: String,
-  uploads : {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Upload',
-  },
   college: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'College'
-    },
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'college'
+  },
   attendance: [
     {
       date: Date,
@@ -41,10 +38,6 @@ const adminSchema = new mongoose.Schema({
       },
     },
   ],
-  ai_chat: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Aichat'
-  }],
   joining: Date,
   status: {
     type: String,

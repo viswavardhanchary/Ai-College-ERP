@@ -1,17 +1,20 @@
-import {api_node} from './api.js';
+import {api_cms} from './api.js';
 
-export async function getUserData() {
+export const verifyUserWithMail = async (data) => {
   try {
-    const res = await api_node.get('/user/4567');
-    return {
-      status: true,
-      data: res.data
+    console.log(data);
+    let response = null;
+    if(data.type === 'student') {
+      response = await api_cms.post(`/student/${data.college}/login` , data);
+    }else if(data.type === 'teacher') {
+    
+      response = await api_cms.post(`/teacher/${data.college}/login` , data);
+    }else {
+      response = await api_cms.post(`/admin/${data.college}/login`, data);
     }
+    return response.data;
   }catch(e) {
-    return {
-      status: false,
-      data: null,
-      message: e.res.data.message
-    }
+    console.log(e);
+    return null;
   }
 }
