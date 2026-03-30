@@ -123,7 +123,7 @@ io.on('connection', (socket) => {
 app.use("/academic/:college" , protectAny,academicRouter);
 app.use("/admin/:college" , adminRouter);
 app.use("/aichat/:college" , protectAny,aichatRouter);
-app.use("/attendance/:college" , protectAny,attendanceRouter);
+app.use("/attendance/:type/:college" , protectAny,attendanceRouter);
 app.use("/college" ,collegeRouter);
 app.use("/chat/:type/:college" , protectAny, chatRouter);
 app.use("/events/:college" , protectAny,eventsRouter);
