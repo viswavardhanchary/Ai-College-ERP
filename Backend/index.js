@@ -36,12 +36,12 @@ const PORT = process.env.PORT;
 const server = http.createServer(app); //http
 const io = new Server(server, {
   cors: {
-    origin: ['http://localhost:5173', 'http://localhost:5174']
+    origin: ['https://campusflow-bqqi.onrender.com', 'https://cvr-campusflow.onrender.com']
   }
 }); // ws
 const onlineUsersByCollege = {};
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:5174']
+  origin: ['https://campusflow-bqqi.onrender.com', 'https://cvr-campusflow.onrender.com']
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
