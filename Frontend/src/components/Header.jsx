@@ -61,7 +61,7 @@ export function Header() {
             </svg>
           </div>
           <span className="font-heading font-extrabold text-base text-slate-800 tracking-tight">
-            EDU<span className="text-blue-600">CORE</span>
+           Campus Flow
           </span>
         </div>
 

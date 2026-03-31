@@ -35,11 +35,11 @@ export  function ContactUs() {
   // FAQ Data Array (Makes rendering much cleaner in React)
   const faqs = [
     {
-      question: "How long does it take to deploy CampusIQ?",
+      question: "How long does it take to deploy CampusFlow?",
       answer: "Typical deployment takes 2–4 weeks depending on data volume and customization requirements. Our team handles the complete setup, data migration, and training for your staff."
     },
     {
-      question: "Is CampusIQ suitable for small colleges?",
+      question: "Is CampusFlow suitable for small colleges?",
       answer: "Absolutely! Our Basic plan is specifically designed for smaller institutions looking to digitize their operations. You can always scale up as your needs grow."
     },
     {
@@ -51,11 +51,11 @@ export  function ContactUs() {
       answer: "Yes! The AI assistant is trained on your college's specific data — including faculty details, department info, timetables, exam schedules, and campus locations — so it gives accurate, context-aware responses."
     },
     {
-      question: "How secure is our data on CampusIQ?",
+      question: "How secure is our data on CampusFlow?",
       answer: "We use industry-standard encryption (SSL/TLS), role-based access controls, and regular security audits. All data is stored on secure cloud infrastructure with regular backups and compliance with data protection regulations."
     },
     {
-      question: "Can we try CampusIQ before purchasing?",
+      question: "Can we try CampusFlow before purchasing?",
       answer: "Yes! We offer a free guided demo where our team walks your institution through the entire platform. You can also request a 14-day pilot program to test with real data."
     }
   ];
@@ -76,7 +76,7 @@ export  function ContactUs() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <span className="badge-light mb-3 inline-block shadow-sm">Contact & Support</span>
-              <h1 className="font-heading font-bold text-3xl md:text-4xl text-slate-900 tracking-tight">Get in touch with <span className="linear-text">CampusIQ</span></h1>
+              <h1 className="font-heading font-bold text-3xl md:text-4xl text-slate-900 tracking-tight">Get in touch with <span className="linear-text">CampusFlow</span></h1>
               <p className="text-slate-500 text-sm mt-2 max-w-lg">Schedule a demo, ask about pricing, or reach our support team — we typically respond within 24 hours.</p>
             </div>
             <div className="flex items-center gap-4 shrink-0">
@@ -170,11 +170,11 @@ export  function ContactUs() {
                 <img src="contact_sales.png" alt="Student Icon" className="w-full h-full object-contain" />
               </div>
                 <h3 className="font-heading font-bold text-slate-900 text-lg mb-1">Sales & Demos</h3>
-                <p className="text-slate-500 text-sm mb-3">Interested in CampusIQ for your institution?</p>
+                <p className="text-slate-500 text-sm mb-3">Interested in CampusFlow for your institution?</p>
                 <div className="space-y-2">
                   <p className="text-sm text-slate-700 flex items-center gap-2">
                     <svg className="w-4 h-4 text-brand-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
-                    sales@campusiq.com
+                    sales@CampusFlow.com
                   </p>
                   <p className="text-sm text-slate-700 flex items-center gap-2">
                     <svg className="w-4 h-4 text-brand-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
@@ -196,7 +196,7 @@ export  function ContactUs() {
                 <div className="space-y-2">
                   <p className="text-sm text-slate-700 flex items-center gap-2">
                     <svg className="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
-                    support@campusiq.com
+                    support@CampusFlow.com
                   </p>
                   <p className="text-sm text-slate-700 flex items-center gap-2">
                     <svg className="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -214,11 +214,11 @@ export  function ContactUs() {
                 <img src="contact_partnership.png" alt="Student Icon" className="w-full h-full object-contain" />
               </div>
                 <h3 className="font-heading font-bold text-slate-900 text-lg mb-1">Partnerships</h3>
-                <p className="text-slate-500 text-sm mb-3">Interested in reselling or integrating CampusIQ?</p>
+                <p className="text-slate-500 text-sm mb-3">Interested in reselling or integrating CampusFlow?</p>
                 <div className="space-y-2">
                   <p className="text-sm text-slate-700 flex items-center gap-2">
                     <svg className="w-4 h-4 text-violet-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
-                    partners@campusiq.com
+                    partners@CampusFlow.com
                   </p>
                 </div>
               </div>
@@ -233,7 +233,7 @@ export  function ContactUs() {
               </div>
                 <h3 className="font-heading font-bold text-slate-900 text-lg mb-1">Our Office</h3>
                 <p className="text-slate-500 text-sm leading-relaxed">
-                  CampusIQ Technologies<br />
+                  CampusFlow Technologies<br />
                   Hyderabad, Telangana<br />
                   India — 500081
                 </p>
@@ -251,7 +251,7 @@ export  function ContactUs() {
           <div className="text-center mb-14 reveal">
             <p className="section-label mb-3">FAQ</p>
             <h2 className="font-heading font-bold text-3xl md:text-4xl text-slate-900 mb-4">Frequently Asked Questions</h2>
-            <p className="text-slate-500 font-body max-w-xl mx-auto">Quick answers to common questions about CampusIQ — from onboarding to security.</p>
+            <p className="text-slate-500 font-body max-w-xl mx-auto">Quick answers to common questions about CampusFlow — from onboarding to security.</p>
           </div>
 
           <div className="space-y-4 reveal reveal-delay-1">

@@ -32,9 +32,9 @@ export  function AboutUs() {
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-brand-100/30 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-brand-200/20 rounded-full blur-3xl pointer-events-none"></div>
         <div className="max-w-7xl mx-auto px-6 lg:px-10 text-center relative z-10">
-          <span className="badge-light mb-4 inline-block shadow-sm">About CampusIQ</span>
+          <span className="badge-light mb-4 inline-block shadow-sm">About CampusFlow</span>
           <p className="text-slate-600 text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed mb-4">
-            CampusIQ Technologies is on a mission to eliminate administrative chaos in higher education through intelligent, unified software — so colleges can focus on what matters most: their students.
+            CampusFlow Technologies is on a mission to eliminate administrative chaos in higher education through intelligent, unified software — so colleges can focus on what matters most: their students.
           </p>
         </div>
       </section>
@@ -131,9 +131,9 @@ export  function AboutUs() {
             <div className="reveal">
               <p className="section-label mb-2">Our Story</p>
               <h2 className="font-heading font-bold text-3xl md:text-4xl text-slate-900 mb-6">From a Problem to a <span className="gradient-text">Platform</span></h2>
-              <p className="text-slate-600 mb-5 leading-relaxed text-lg">CampusIQ was born from a simple observation: colleges across India still run on spreadsheets, paper registers, and disconnected legacy software.</p>
+              <p className="text-slate-600 mb-5 leading-relaxed text-lg">CampusFlow was born from a simple observation: colleges across India still run on spreadsheets, paper registers, and disconnected legacy software.</p>
               <p className="text-slate-600 mb-5 leading-relaxed">Founded in 2024, our team of engineers and educators set out to build a single, intelligent platform that connects every stakeholder — students, faculty, and administrators — into one seamless experience.</p>
-              <p className="text-slate-600 leading-relaxed">Today, CampusIQ powers 50+ institutions, automates thousands of administrative hours, and brings AI-driven insights to campus management — all from a single dashboard.</p>
+              <p className="text-slate-600 leading-relaxed">Today, CampusFlow powers 50+ institutions, automates thousands of administrative hours, and brings AI-driven insights to campus management — all from a single dashboard.</p>
             </div>
 
             <div className="reveal reveal-delay-1">

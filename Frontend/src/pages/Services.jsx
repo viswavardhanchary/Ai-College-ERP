@@ -46,7 +46,7 @@ export  function Services() {
               </div>
               
               <p className="text-slate-600 text-base md:text-lg font-body font-light max-w-xl leading-relaxed mb-8">
-                CampusIQ unifies attendance, faculty workflows, exams, and real-time communication into a single, secure web platform designed for modern excellence.
+                CampusFlow unifies attendance, faculty workflows, exams, and real-time communication into a single, secure web platform designed for modern excellence.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center gap-4 text-white">
@@ -241,7 +241,7 @@ export  function Services() {
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="text-center mb-16 reveal">
             <p className="section-label mb-3">Core Services</p>
-            <h2 className="font-heading font-bold text-4xl md:text-5xl text-slate-900 mb-5">What CampusIQ Does for You</h2>
+            <h2 className="font-heading font-bold text-4xl md:text-5xl text-slate-900 mb-5">What CampusFlow Does for You</h2>
             <p className="text-slate-600 font-body max-w-2xl mx-auto text-lg">Six powerful service pillars that cover the complete operational lifecycle of a college — from classroom to administration.</p>
           </div>
 
@@ -433,7 +433,7 @@ export  function Services() {
                 <img src="services_chatbot.png" alt="AI Icon" className="w-6 h-6 object-contain" />
                   </div>
                   <div className="flex-1">
-                    <p className="font-heading font-bold text-white text-sm">CampusIQ Assistant</p>
+                    <p className="font-heading font-bold text-white text-sm">CampusFlow Assistant</p>
                     <p className="text-brand-50 text-[10px] font-body">Powered by Gemini AI · Always available</p>
                   </div>
                   <div className="flex items-center gap-1.5">
