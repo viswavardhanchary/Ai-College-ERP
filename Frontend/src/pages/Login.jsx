@@ -199,7 +199,7 @@ export function Login() {
           <div className="flex items-center gap-2 text-center mb-2.5 pb-2 lg:text-left">
             {collegeData && (
               <img
-                src={collegeData.logo.file_url}
+                src={collegeData.logo?.file_url}
                 alt="College image"
                 className="w-15 h-15"
               />

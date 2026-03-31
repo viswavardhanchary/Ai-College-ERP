@@ -107,7 +107,7 @@ export function Home() {
                 Explore Website/Demo Login
                 <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
               </Link>
-              <Link to="/colleges" className="border-2 border-slate-200 text-slate-700 font-heading font-semibold bg-white shadow-sm hover:border-slate-300 hover:bg-slate-50 transition-all active:scale-95 px-6 py-3 rounded-xl flex items-center justify-center gap-2 group">
+              <Link to="/register" className="border-2 border-slate-200 text-slate-700 font-heading font-semibold bg-white shadow-sm hover:border-slate-300 hover:bg-slate-50 transition-all active:scale-95 px-6 py-3 rounded-xl flex items-center justify-center gap-2 group">
                 <span className="group-hover:text-brand-700 transition-colors">Register</span>
               </Link>
             </div>

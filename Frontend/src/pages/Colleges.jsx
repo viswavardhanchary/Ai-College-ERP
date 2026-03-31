@@ -159,7 +159,7 @@ export function Colleges() {
                   </div>
                   <p className="text-[9px] text-slate-400 mt-0.5 leading-snug line-clamp-1 pl-6.5">
                     {college.address && 
-                      `${college.address[0].city} ${college.address[0].line} ${college.address[0].state} ${college.address[0].pin_code}` 
+                      `${college.address[0]?.city} ${college.address[0]?.line} ${college.address[0]?.state} ${college.address[0]?.pin_code}` 
                    }
                   </p>
                 </div>
